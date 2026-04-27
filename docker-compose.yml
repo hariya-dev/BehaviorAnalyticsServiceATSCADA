@@ -1,0 +1,25 @@
+version: '3.8'
+
+services:
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: behavior_analytics_backend
+    restart: unless-stopped
+    ports:
+      - "3001:3001"
+    env_file:
+      - ./backend/.env
+    # Optional: wait for remote database, but since it's an external MySQL, the app will try to connect directly
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: behavior_analytics_frontend
+    restart: unless-stopped
+    ports:
+      - "5173:80"   # Expose Nginx on port 5173 for default usage, or switch to 80/443
+    depends_on:
+      - backend
